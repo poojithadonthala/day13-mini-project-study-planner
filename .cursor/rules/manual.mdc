@@ -1,0 +1,19 @@
+---
+alwaysApply: false
+---
+
+# Study Planner Manual Rule (Explicit Developer Review)
+
+This rule is intended for explicit invocation by the developer (for example, by @-mentioning it in Cursor) when requesting a focused Study Planner review.
+
+## Use this rule only when explicitly requested
+- Do not assume this rule is active unless the developer explicitly invokes it.
+- Apply it for manual pre-submission checks, evidence reviews, or cross-artifact consistency reviews.
+
+## Manual review checklist
+- Confirm the planned architecture remains consistent: React + TypeScript frontend, Python + FastAPI backend, REST API communication, Pydantic backend validation, backend persistence layer, and appropriate frontend/backend tests.
+- Confirm rules and docs do not claim React or FastAPI functionality exists before it is implemented and verified.
+- Confirm Activity 1 and Activity 2 evidence is preserved (specification, plan, tasks, research/data model/contracts/quickstart, and existing scaffold files).
+- Check that user-facing behavior requirements remain covered: validation, clear errors, accessibility, task status clarity (Pending/Overdue/Completed), and safe handling of invalid data.
+- Check that proposed tests cover important success and failure paths on both frontend and backend where applicable.
+- Report file-level verification only; do not claim tools or rules were automatically activated unless directly evidenced.

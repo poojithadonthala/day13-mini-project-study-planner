@@ -1,0 +1,387 @@
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --ink: #1d2433;
+  --muted: #5a6478;
+  --line: #d8dee9;
+  --accent: #2f5bd3;
+  --accent-dark: #1f3f9c;
+  --pending-bg: #eef2fb;
+  --pending-ink: #29408a;
+  --completed-bg: #e7f6ec;
+  --completed-ink: #1f6b3a;
+  --overdue-bg: #fdecea;
+  --overdue-ink: #a12418;
+  --focus: #f0a100;
+  color-scheme: light;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+button.secondary {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+input[aria-invalid='true'],
+select[aria-invalid='true'],
+textarea[aria-invalid='true'] {
+  border-color: var(--overdue-ink);
+  border-width: 2px;
+}
+
+label {
+  font-weight: 600;
+}
+
+.app {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.app-header h1 {
+  margin: 0.15rem 0 0.35rem;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+}
+
+.app-header p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--muted);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.top-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: 1.5rem 0;
+  align-items: start;
+}
+
+@media (max-width: 780px) {
+  .top-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dashboard,
+.task-form,
+.task-list-section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 6px 20px rgb(29 36 51 / 5%);
+}
+
+.dashboard h2,
+.task-form h2,
+.task-list-section h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.stat {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+}
+
+.stat dt {
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.stat dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.stat-glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  border: 1px solid currentColor;
+}
+
+.stat-pending {
+  background: var(--pending-bg);
+  color: var(--pending-ink);
+}
+
+.stat-completed {
+  background: var(--completed-bg);
+  color: var(--completed-ink);
+}
+
+.stat-overdue {
+  background: var(--overdue-bg);
+  color: var(--overdue-ink);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0.2rem 0 0.9rem;
+}
+
+.char-count {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.field {
+  margin-bottom: 0.9rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.field-error,
+.form-error {
+  color: var(--overdue-ink);
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin: 0.3rem 0 0;
+}
+
+.form-error {
+  border-left: 4px solid var(--overdue-ink);
+  padding-left: 0.6rem;
+}
+
+.app-error {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--overdue-bg);
+  color: var(--overdue-ink);
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin: 1.25rem 0;
+}
+
+.app-error p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.task {
+  border: 1px solid var(--line);
+  border-left-width: 6px;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.task-pending {
+  border-left-color: var(--pending-ink);
+}
+
+.task-overdue {
+  border-left-color: var(--overdue-ink);
+}
+
+.task-completed {
+  border-left-color: var(--completed-ink);
+}
+
+.task-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.task-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.status-badge {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.status-pending {
+  background: var(--pending-bg);
+  color: var(--pending-ink);
+}
+
+.status-overdue {
+  background: var(--overdue-bg);
+  color: var(--overdue-ink);
+}
+
+.status-completed {
+  background: var(--completed-bg);
+  color: var(--completed-ink);
+}
+
+.task-description {
+  margin: 0.6rem 0;
+  overflow-wrap: anywhere;
+}
+
+.task-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.task-meta dt {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.task-meta dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty-state {
+  border: 2px dashed var(--line);
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.app-footer {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 8px 0;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,48 @@
+---
+description: React + TypeScript frontend conventions for the future Study Planner frontend
+globs: frontend/**/*.tsx
+alwaysApply: false
+---
+
+# Study Planner Frontend Rules (React + TypeScript)
+
+These rules apply when working on future frontend TypeScript React files under `frontend/`. They define conventions for planned implementation; they do not mean React frontend functionality already exists.
+
+## React functional components
+- Use functional components and hooks; do not introduce class components.
+- Keep components small and focused (form, task list, task item, status/message display).
+- Lift shared state only when needed; prefer simple local state for local UI concerns.
+- Use clear component and file names that match the Study Planner domain.
+
+## TypeScript types and interfaces
+- Define TypeScript types/interfaces for task data, form input, API responses, and component props.
+- Model allowed values explicitly (e.g., priority and status unions/enums) instead of using `any`.
+- Keep types aligned with the backend REST contract and Pydantic schemas.
+- Handle nullable/optional fields safely and avoid unsafe type assertions.
+
+## Props and hooks
+- Type props explicitly and pass only what a component needs.
+- Use hooks (`useState`, `useEffect`, `useMemo`, etc.) according to React rules; include correct dependencies.
+- Extract reusable logic into custom hooks when it improves clarity (e.g., task loading/submission), but avoid premature abstraction.
+- Prevent duplicate submissions/state updates and handle async side effects safely.
+
+## Accessibility
+- Use semantic HTML elements (`form`, `label`, `button`, `ul/li`, headings) and associate labels with inputs.
+- Ensure keyboard access for all actions (add task, mark complete) and visible focus styles.
+- Show clear validation and API error messages in text near the affected control or form area.
+- Display task status with text labels (Pending/Overdue/Completed), not color alone.
+- Maintain readable spacing/layout and responsive behavior for common screen sizes.
+
+## API integration
+- Isolate REST API calls in a small client/service module with typed request/response handling.
+- Handle loading, success, empty, and error states explicitly in the UI.
+- Validate or guard API responses before rendering.
+- Do not hardcode secrets; use environment/configuration for API base URLs.
+- Keep UI state consistent with backend results after create/complete actions.
+
+## Frontend testing
+- Add automated tests for important UI behavior and user flows.
+- Test rendering, form validation messages, task creation, completion updates, and status display.
+- Test error/empty states (no tasks, API failure, invalid input).
+- Use accessible queries (role/label/text) in tests where practical.
+- Run frontend tests and manual checks before considering UI changes complete.

@@ -1,0 +1,22 @@
+---
+description: Apply when making or reviewing Study Planner cross-layer architecture or API contract decisions that affect the React + TypeScript frontend, Python + FastAPI backend, REST API communication, Pydantic validation, persistence, or frontend/backend testing strategy.
+alwaysApply: false
+---
+
+# Study Planner Agent-Requested Rule (Architecture and API Decisions)
+
+Use this rule when a task involves planning or reviewing changes that cross the Study Planner frontend and backend boundaries.
+
+## When the agent should apply this rule
+- The task changes or defines the REST API contract between the React + TypeScript frontend and the Python + FastAPI backend.
+- The task affects shared task data shapes (for example title, description, due date, priority, completed/status) or validation rules.
+- The task involves Pydantic request/response schemas, backend validation behavior, or frontend TypeScript types that must stay aligned.
+- The task touches persistence design, error/status-code behavior, or test strategy that spans frontend and backend layers.
+
+## Guidance
+- Keep the frontend and backend responsibilities separate: React + TypeScript handles UI/state/accessibility; Python + FastAPI handles API rules, Pydantic validation, and persistence.
+- Treat the backend as the source of truth for validation and business rules; frontend checks may improve usability but must not replace backend validation.
+- Keep REST endpoints resource-oriented and use clear JSON request/response contracts with appropriate HTTP status codes.
+- Ensure Pydantic schemas and TypeScript types/interfaces represent the same task fields and constraints.
+- Plan appropriate automated tests for both sides: frontend UI/interaction tests and backend API/validation/persistence tests, plus contract/acceptance checks where relevant.
+- Preserve Activity 1 and Activity 2 evidence (original spec, plan, tasks, and existing scaffold files). Do not claim React or FastAPI functionality exists unless it is implemented and verified.

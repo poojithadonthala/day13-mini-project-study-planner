@@ -1,0 +1,47 @@
+---
+description: FastAPI backend conventions for the future Study Planner backend
+globs: backend/**/*.py
+alwaysApply: false
+---
+
+# Study Planner Backend Rules (FastAPI + Python)
+
+These rules apply when working on future backend Python files under `backend/`. They define conventions for planned implementation; they do not mean FastAPI backend functionality already exists.
+
+## FastAPI endpoint conventions
+- Use FastAPI routers and clear RESTful resource paths (e.g., `/tasks`, `/tasks/{task_id}`).
+- Keep endpoint handlers thin: parse/validate input, call service/domain logic, return typed responses.
+- Use explicit operation names and response models for OpenAPI clarity.
+- Keep API contracts consistent with the Study Planner task model (title, description, due date, priority, completed/status).
+
+## Pydantic schemas and validation
+- Define Pydantic request and response schemas for API boundaries.
+- Validate required fields, types, formats, and allowed values (e.g., priority enum, valid due date).
+- Trim/normalize string inputs where appropriate and reject empty required fields.
+- Keep domain constraints close to schemas/service validation so invalid data is rejected early.
+
+## HTTP status codes
+- Return appropriate status codes: `200` for successful reads/updates, `201` for creation, `204` when no content is returned.
+- Return `400`/`422` for validation or malformed request data (use consistently per project convention).
+- Return `404` for missing resources and `409` only for true conflict cases.
+- Return `500` only for unexpected server errors; do not use `500` for expected validation failures.
+
+## Error handling
+- Return structured, user-safe JSON error responses with clear messages.
+- Map validation errors to actionable field-level feedback when possible.
+- Do not leak stack traces, SQL/storage internals, secrets, or sensitive data in responses or logs.
+- Log enough context for debugging (request operation/resource id) without logging sensitive payload fields.
+
+## Secure API practices
+- Treat all client input as untrusted and validate it server-side.
+- Use least-privilege configuration and keep secrets in environment/config management, never in source.
+- Configure CORS explicitly for allowed frontend origins.
+- Use safe serialization and avoid executing or evaluating untrusted input.
+- Design persistence access to prevent injection (parameterized queries/ORM bindings).
+
+## Backend testing
+- Add automated tests for endpoint behavior, validation, and error handling.
+- Use FastAPI `TestClient` (or equivalent async test client) for API integration tests.
+- Test success paths and failure paths (missing fields, invalid priority/date, unknown task id).
+- Test persistence interactions with isolated test data/storage.
+- Run backend tests before considering backend changes complete.

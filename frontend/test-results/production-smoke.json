@@ -1,0 +1,327 @@
+{
+  "app": "http://127.0.0.1:4173",
+  "api": "http://127.0.0.1:8000",
+  "passed": 62,
+  "failed": 0,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "finalCounts": {
+    "total": 5,
+    "pending": 4,
+    "completed": 1,
+    "overdue": 0
+  },
+  "checks": [
+    {
+      "name": "GET /health returns 200",
+      "passed": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /health body",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /api/health returns 200",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "page title",
+      "passed": true,
+      "detail": "Study Planner · SLA Tracking"
+    },
+    {
+      "name": "H1 visible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "empty state text",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "initial dashboard is zeroed",
+      "passed": true,
+      "detail": "{\"total\":0,\"pending\":0,\"completed\":0,\"overdue\":0}"
+    },
+    {
+      "name": "three tasks persisted",
+      "passed": true,
+      "detail": "count=3"
+    },
+    {
+      "name": "SLA for Low is correct",
+      "passed": true,
+      "detail": "creation=2026-12-08 due=2026-12-15 expected=2026-12-15"
+    },
+    {
+      "name": "creation_date for Low uses Asia/Kolkata",
+      "passed": true,
+      "detail": "creation=2026-12-08 istToday=2026-12-08"
+    },
+    {
+      "name": "Low task starts Pending",
+      "passed": true,
+      "detail": "Pending"
+    },
+    {
+      "name": "SLA for Medium is correct",
+      "passed": true,
+      "detail": "creation=2026-12-08 due=2026-12-11 expected=2026-12-11"
+    },
+    {
+      "name": "creation_date for Medium uses Asia/Kolkata",
+      "passed": true,
+      "detail": "creation=2026-12-08 istToday=2026-12-08"
+    },
+    {
+      "name": "Medium task starts Pending",
+      "passed": true,
+      "detail": "Pending"
+    },
+    {
+      "name": "SLA for High is correct",
+      "passed": true,
+      "detail": "creation=2026-12-08 due=2026-12-09 expected=2026-12-09"
+    },
+    {
+      "name": "creation_date for High uses Asia/Kolkata",
+      "passed": true,
+      "detail": "creation=2026-12-08 istToday=2026-12-08"
+    },
+    {
+      "name": "High task starts Pending",
+      "passed": true,
+      "detail": "Pending"
+    },
+    {
+      "name": "UI shows Low priority",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "UI shows creation_date for Low",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "UI shows SLA due date for Low",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "UI shows Pending for Low",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "created_at is labelled UTC for Low",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "UI shows Medium priority",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "UI shows creation_date for Medium",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "UI shows SLA due date for Medium",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "UI shows Pending for Medium",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "created_at is labelled UTC for Medium",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "UI shows High priority",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "UI shows creation_date for High",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "UI shows SLA due date for High",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "UI shows Pending for High",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "created_at is labelled UTC for High",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard after create",
+      "passed": true,
+      "detail": "{\"total\":3,\"pending\":3,\"completed\":0,\"overdue\":0}"
+    },
+    {
+      "name": "newest-first ordering",
+      "passed": true,
+      "detail": "[\"Low priority smoke\",\"Medium priority smoke\",\"High priority smoke\"]"
+    },
+    {
+      "name": "dashboard after completion",
+      "passed": true,
+      "detail": "{\"total\":3,\"pending\":2,\"completed\":1,\"overdue\":0}"
+    },
+    {
+      "name": "completed button is disabled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tasks survive browser reload",
+      "passed": true,
+      "detail": "count=3"
+    },
+    {
+      "name": "dashboard survives browser reload",
+      "passed": true,
+      "detail": "{\"total\":3,\"pending\":2,\"completed\":1,\"overdue\":0}"
+    },
+    {
+      "name": "empty title is rejected in UI",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "over-120 title is rejected in UI",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "validation does not persist a task",
+      "passed": true,
+      "detail": "{\"total\":3,\"pending\":2,\"completed\":1,\"overdue\":0} -> {\"total\":3,\"pending\":2,\"completed\":1,\"overdue\":0}"
+    },
+    {
+      "name": "API rejects over-120 title",
+      "passed": true,
+      "detail": "status=422"
+    },
+    {
+      "name": "API rejects over-1000 description",
+      "passed": true,
+      "detail": "status=422"
+    },
+    {
+      "name": "API rejects invalid priority",
+      "passed": true,
+      "detail": "status=422"
+    },
+    {
+      "name": "HTML-like title renders literally",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "title markup is not parsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "description renders literally",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "description markup is not parsed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab moves title -> description",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab moves description -> priority",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab moves priority -> submit",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "task can be created with the keyboard",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal overflow at 375px",
+      "passed": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "dashboard visible on mobile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "task list visible on mobile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "allowed-origin preflight returns 200",
+      "passed": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "allowed-origin preflight echoes origin",
+      "passed": true,
+      "detail": "http://127.0.0.1:4173"
+    },
+    {
+      "name": "unconfigured origin is rejected",
+      "passed": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "unconfigured origin gets no allow header",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no console errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no uncaught page errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no failed network requests",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

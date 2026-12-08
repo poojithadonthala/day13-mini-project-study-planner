@@ -1,0 +1,47 @@
+---
+description: Study Planner project conventions and quality standards
+alwaysApply: true
+---
+
+# Study Planner Project Conventions (Always)
+
+## Project purpose
+- The Study Planner helps learners manage study work by creating, viewing, completing, and triaging study tasks.
+- Core task outcomes include clear task details (title, description, due date, priority) and visible status (Pending, Overdue, Completed).
+- Project direction: future implementation will move from the initial vanilla HTML/CSS/JavaScript plan to a React + TypeScript frontend and a FastAPI + Python backend. The original Activity 1/2 plan and specifications are preserved as evidence and must not be deleted or overwritten.
+
+## Naming and coding conventions
+- Use clear, descriptive names that reflect domain meaning (e.g., `dueDate`, `completed`, `task-manager`).
+- Keep naming consistent within each layer/file type; prefer simple, readable names over abbreviations.
+- Use small, focused modules/functions with a single responsibility.
+- Keep code style consistent with surrounding files; avoid unnecessary abstractions or framework complexity.
+- Prefer explicit data flow and predictable return values.
+
+## Security and input validation
+- Validate all user input at boundaries before saving or processing (e.g., required title, valid due date, allowed priority values).
+- Trim and normalize input where appropriate; reject invalid input with clear, non-sensitive error messages.
+- Do not expose secrets, credentials, tokens, or sensitive internal details in code, UI messages, logs, or tests.
+- Handle malformed or unexpected stored/API data safely without crashing the application.
+- Preserve existing valid data when adding or updating records.
+
+## Accessibility
+- Use semantic structure and visible labels for form controls and interactive elements.
+- Ensure all core actions are keyboard operable with visible focus states.
+- Provide clear, specific error and status messages near the relevant context.
+- Do not rely on color alone to communicate status (Pending/Overdue/Completed) or errors.
+- Keep layout readable and consistent on common desktop and mobile screen sizes.
+
+## Testing requirements
+- Add automated tests for important behavior before considering work complete.
+- Cover validation rules, status derivation, completion behavior, persistence/data handling, and key user flows.
+- Include negative/error-path tests (invalid input, missing/unknown records, malformed stored data).
+- Run relevant automated tests and perform manual verification for impacted user-facing flows.
+- Do not mark work complete when required tests or acceptance checks fail.
+
+## Maintainability
+- Prefer the simplest design that meets the specification.
+- Avoid unnecessary dependencies; justify any new dependency.
+- Keep files organized by responsibility (UI, validation, domain rules, storage/API integration, tests).
+- Preserve existing working behavior and Activity 1/2 evidence unless a change is explicitly required.
+- Document important setup, run, and verification steps when they change.
+- Do not claim FastAPI or React functionality exists until it is actually implemented and verified.

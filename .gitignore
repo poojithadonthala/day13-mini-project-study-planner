@@ -1,0 +1,76 @@
+# ---------------------------------------------------------------------------
+# Study Planner — repository ignore rules
+# Keep source, tests, specs, docs, and the approved evidence images.
+# Never commit secrets, virtual environments, dependency folders, build output,
+# runtime SQLite databases, or Playwright temporary artifacts.
+# ---------------------------------------------------------------------------
+
+# Secrets and local environment overrides
+.env
+.env.*
+!.env.example
+*.local
+secrets.*
+*.secret
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+.coverage
+.coverage.*
+htmlcov/
+
+# Node / frontend dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime SQLite databases (created by the application and tests)
+backend/data/*.db
+backend/data/*.db-journal
+backend/data/*.db-wal
+backend/data/*.db-shm
+*.sqlite
+*.sqlite3
+
+# Playwright reports, caches, and temporary results
+playwright-report/
+blob-report/
+.playwright/
+frontend/playwright-report/
+frontend/blob-report/
+frontend/.playwright/
+frontend/test-results/*
+!frontend/test-results/production-smoke-desktop.png
+!frontend/test-results/production-smoke-mobile.png
+!frontend/test-results/production-smoke.json
+!frontend/test-results/mobile-viewport.png
+*.trace.zip
+*.webm
+
+# Logs
+logs/
+*.log
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
